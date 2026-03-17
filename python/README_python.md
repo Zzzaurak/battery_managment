@@ -1,4 +1,4 @@
-# power-guard
+# battery_managment / python
 
 笔记本在断电后自动监控高耗电进程，支持多指标加权“耗电分”，并在退出时将图表保存到本地（不弹窗）。
 
@@ -12,7 +12,7 @@
 - 支持按 `q` 退出
 - 退出后保存图像（`savefig`），不使用 `show`
 
-## 安装
+## 安装（在 `python/` 目录执行）
 
 ```powershell
 python -m venv .venv
@@ -40,7 +40,7 @@ python -m src.main --config .\config\config.yaml
 - 推荐：在运行终端按 `q`
 - 备用：`Ctrl + C`
 
-## 简化调参（最常用）
+## Profile 与调参
 
 编辑 `config/config.yaml` 的 `monitor`：
 

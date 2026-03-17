@@ -1,4 +1,4 @@
-# power-guard-rs
+# battery_managment / rust
 
 `power-guard-rs` 是 Python 版守护程序的 Rust 重构版本，目标是更低常驻开销和更稳定的长期运行。
 
@@ -43,16 +43,11 @@ $env:RUSTUP_UPDATE_ROOT='https://rsproxy.cn/rustup'
 & "$env:USERPROFILE\.cargo\bin\cargo.exe" --version
 ```
 
-## 构建与运行
+## 构建与运行（在 `rust/` 目录执行）
 
 ```powershell
-& "$env:USERPROFILE\.cargo\bin\cargo.exe" check
-& "$env:USERPROFILE\.cargo\bin\cargo.exe" run
-```
-or
-```powershell
-& cargo check
-& cargo run
+cargo check
+cargo run
 ```
 
 运行时按 `q` 退出。退出后只保存图像，不弹窗。
