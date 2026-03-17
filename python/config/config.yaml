@@ -1,0 +1,79 @@
+app:
+  name: power-guard
+  mode: dry-run
+  timezone: Asia/Shanghai
+
+monitor:
+  profile: balanced
+  ac_check_interval_sec: 2
+  cooldown_sec: 120
+
+profiles:
+  conservative:
+    poll_interval_sec: 60
+    observe_window_sec: 7200
+    score_threshold: 0.15
+    sustain_hits: 5
+  balanced:
+    poll_interval_sec: 8
+    observe_window_sec: 900
+    score_threshold: 0.30
+    sustain_hits: 4
+  aggressive:
+    poll_interval_sec: 2
+    observe_window_sec: 120
+    score_threshold: 0.20
+    sustain_hits: 2
+
+rules:
+  scoring:
+    enabled_metrics:
+      cpu: true
+      memory: true
+      disk_read: true
+      disk_write: true
+      threads: true
+    thresholds:
+      cpu_percent: 20.0
+      memory_mb: 800
+      disk_read_mb_s: 8.0
+      disk_write_mb_s: 8.0
+      thread_count: 80
+    weights:
+      cpu: 0.35
+      memory: 0.20
+      disk_read: 0.20
+      disk_write: 0.15
+      threads: 0.10
+
+actions:
+  on_battery:
+    enable_kill: false
+    graceful_timeout_sec: 8
+    force_kill: true
+  safety:
+    never_kill_system_processes: true
+    min_uptime_sec: 30
+
+filters:
+  whitelist_process_names:
+    - explorer.exe
+    - dwm.exe
+    - System
+    - Registry
+    - Code.exe
+  whitelist_paths:
+    - "C:\\Windows\\System32\\"
+  blacklist_process_names: []
+
+logging:
+  events_log: "./logs/events.log"
+  metrics_csv: "./logs/metrics.csv"
+  level: INFO
+  rotate_mb: 10
+  keep_files: 5
+
+visualization:
+  top_n: 10
+  min_energy_score: 0.1
+  output_dir: "./logs"

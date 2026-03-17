@@ -68,11 +68,17 @@ monitor:
   profile: aggressive
 ```
 
-档位建议：
+档位建议（按用途）：
 
-- `conservative`：更稳，触发更谨慎，误报低
-- `balanced`：默认，通用场景
-- `aggressive`：更敏感，更容易命中高耗电进程
+- `conservative`：长时间后台耗电观察（采样慢、窗口长、判定严格）
+- `balanced`：适中模式（默认）
+- `aggressive`：短时间耗电测试（采样快、窗口短、判定敏感）
+
+当前默认参数：
+
+- `conservative`: `poll_interval_sec=20`, `observe_window_sec=7200`, `score_threshold=0.65`, `sustain_hits=8`
+- `balanced`: `poll_interval_sec=8`, `observe_window_sec=900`, `score_threshold=0.40`, `sustain_hits=4`
+- `aggressive`: `poll_interval_sec=2`, `observe_window_sec=120`, `score_threshold=0.20`, `sustain_hits=2`
 
 ## 多指标开关与加权
 

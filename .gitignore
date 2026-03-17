@@ -1,4 +1,5 @@
-.venv/
+/.venv/
+python/.venv/
 __pycache__/
 *.pyc
 *.pyo
@@ -6,4 +7,10 @@ __pycache__/
 .pytest_cache/
 logs/*.log
 logs/*.csv
-*.png
+python/logs/*.log
+python/logs/*.csv
+python/logs/*.png
+rust/target/
+rust/logs/*.log
+rust/logs/*.csv
+rust/logs/*.png
